@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>말하기 연습 · 최신 버전</title>
+<link rel="icon" href="../icon.svg">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f7f4ee,#1e2129);--card:light-dark(#fff,#272b35);--ink:light-dark(#2f3437,#e6e4ea);--mute:light-dark(#6b6f73,#9ea3af);--line:light-dark(#d9d4c8,#3a3f4c);--acc:light-dark(#7a9e87,#a99bd6);--beta:light-dark(#c8873a,#e0a96a)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI","Apple SD Gothic Neo","Malgun Gothic",sans-serif}
+main{max-width:640px;margin:0 auto;padding:24px 16px 48px}
+h1{font-size:1.35rem;margin:0 0 4px}
+.sub{color:var(--mute);margin:0 0 20px;font-size:.9rem}
+h2{font-size:1rem;margin:28px 0 10px;display:flex;align-items:center;gap:8px}
+.tag{font-size:.75rem;font-weight:600;padding:2px 8px;border-radius:999px;border:1.5px solid currentColor}
+.prod .tag{color:var(--acc)}.beta .tag{color:var(--beta)}
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:10px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.card .info{flex:1;min-width:180px}
+.card b{display:block}
+.card small{color:var(--mute)}
+a.btn{display:inline-block;text-decoration:none;font-weight:600;padding:9px 16px;border-radius:10px;border:2px solid var(--acc);color:var(--acc);white-space:nowrap}
+a.btn:hover{background:var(--acc);color:var(--bg)}
+.beta a.btn{border-color:var(--beta);color:var(--beta)}.beta a.btn:hover{background:var(--beta);color:var(--bg)}
+.same{color:var(--mute);font-size:.85rem;margin:-2px 0 0 2px}
+footer{margin-top:32px;color:var(--mute);font-size:.85rem}
+footer a{color:inherit}
+</style>
+</head>
+<body>
+<main>
+<h1>말하기 연습 · 최신 버전</h1>
+<p class="sub">열 때마다 지금 올라가 있는 최신판을 읽어 와요. <span id="now"></span></p>
+
+<section class="prod">
+  <h2>정식판 <span class="tag">배포됨</span></h2>
+  <div class="card"><div class="info"><b>웹앱</b><small id="web-prod">확인 중…</small></div><a class="btn" href="../">열기</a></div>
+  <div class="card"><div class="info"><b>안드로이드 APK</b><small id="apk-prod">확인 중…</small></div><a class="btn" id="apk-prod-btn" href="https://github.com/corvina205/speaking-partner/releases/latest">받기</a></div>
+  <p class="same" id="prod-same"></p>
+</section>
+
+
+<footer>
+  <a href="https://github.com/corvina205/speaking-partner/releases">지난 버전 전체 보기</a> · <a href="https://github.com/corvina205/speaking-partner_dev/releases/latest">테스트판 (개발자 전용, GitHub 로그인 필요)</a>
+</footer>
+</main>
+<script>
+const REPO = 'corvina205/speaking-partner';
+const $ = id => document.getElementById(id);
+const when = s => { const d = new Date(s), m = Math.round((Date.now() - d) / 60000);
+  const ago = m < 1 ? '방금' : m < 60 ? m + '분 전' : m < 1440 ? Math.round(m / 60) + '시간 전' : Math.round(m / 1440) + '일 전';
+  return d.toLocaleString('ko-KR', {month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit'}) + ' (' + ago + ')'; };
+const devSha = r => ((r.body || '').match(/dev: ([0-9a-f]{40})/) || [])[1] || '';
+async function webVer(path) {
+  const t = await (await fetch(path + 'version.js?t=' + Date.now(), {cache: 'no-store'})).text();
+  return (t.match(/APP_VERSION\s*=\s*'([^']+)'/) || [])[1] || '';
+}
+function apk(rel, id) {
+  if (!rel) { $(id).textContent = '없음'; return; }
+  const a = rel.assets.find(x => x.name.endsWith('.apk'));
+  $(id).textContent = rel.tag_name + ' · ' + when(rel.published_at);
+  if (a) $(id + '-btn').href = a.browser_download_url;
+}
+function web(ver, rels, id, sameId, apkRel) {
+  const sha = ver.split('-')[1] || '';
+  const match = sha && rels.find(r => devSha(r).startsWith(sha));
+  $(id).textContent = match ? match.tag_name + '과 같은 코드 · ' + sha : sha ? '코드 ' + sha : ver || '버전을 못 읽었어요';
+  if (apkRel && match && match.tag_name !== apkRel.tag_name)
+    $(sameId).textContent = '웹앱(' + match.tag_name + ')과 APK(' + apkRel.tag_name + ')가 서로 다른 버전이에요.';
+}
+(async () => {
+  $('now').textContent = '(' + new Date().toLocaleString('ko-KR', {hour: '2-digit', minute: '2-digit'}) + ' 기준)';
+  let rels = [];
+  try {
+    rels = await (await fetch('https://api.github.com/repos/' + REPO + '/releases?per_page=60', {cache: 'no-store'})).json();
+    if (!Array.isArray(rels)) throw new Error(rels.message || 'API');
+  } catch (e) {
+    $('apk-prod').textContent = '버전 정보를 못 읽었어요. 버튼은 그대로 쓸 수 있어요.';
+    rels = [];
+  }
+  rels = rels.filter(r => !r.draft);
+  const prod = rels.find(r => !r.prerelease);
+  if (rels.length) apk(prod, 'apk-prod');
+  web(await webVer('../').catch(() => ''), rels, 'web-prod', 'prod-same', prod);
+})();
+</script>
+</body>
+</html>

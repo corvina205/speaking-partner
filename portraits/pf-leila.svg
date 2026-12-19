@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+<defs><clipPath id="leila-c"><circle cx="64" cy="64" r="64"/></clipPath></defs>
+<circle cx="64" cy="64" r="64" fill="#e7f0f6"/>
+<g clip-path="url(#leila-c)">
+<path d="M35 68C32 42 47 28 64 28S96 42 93 68L95 104C86 108 42 108 33 104Z" fill="#2b1d16"/>
+<path d="M14 128C16 104 38 93 64 93S112 104 114 128Z" fill="#5e548e"/>
+<path d="M55 74h18v20q-9 7-18 0z" fill="#e8c09c" opacity=".9"/>
+<circle cx="41" cy="61" r="5" fill="#e8c09c"/><circle cx="87" cy="61" r="5" fill="#e8c09c"/>
+<ellipse cx="64" cy="57" rx="23" ry="26" fill="#e8c09c"/>
+<path d="M40 60C39 38 52 30 66 30S90 38 88 60C84 46 74 40 58 42C50 44 44 50 40 60Z" fill="#2b1d16"/>
+<path d="M51 52q4-2 8 0M69 52q4-2 8 0" stroke="#3a2a24" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+<ellipse cx="55" cy="60" rx="2.6" ry="3.1" fill="#2a1e1a"/><ellipse cx="73" cy="60" rx="2.6" ry="3.1" fill="#2a1e1a"/>
+<path d="M64 62q-2 3.5 1 4.5" stroke="#00000033" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+<path d="M57 69q7 7 14 0" stroke="#8a4a3a" stroke-width="2" fill="none" stroke-linecap="round"/>
+
+</g>
+</svg>

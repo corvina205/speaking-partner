@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+<defs><clipPath id="misaki-c"><circle cx="64" cy="64" r="64"/></clipPath></defs>
+<circle cx="64" cy="64" r="64" fill="#c58b98"/>
+<g clip-path="url(#misaki-c)">
+<circle cx="26" cy="98" r="30" fill="#d3a0ab"/>
+<path d="M37 60C34 38 46 27 64 27S94 38 91 60C92 82 95 102 92 116H36C33 102 36 82 37 60Z" fill="#1f1a20"/>
+<path d="M14 128C16 104 38 93 64 93S112 104 114 128Z" fill="#f7f0e6"/>
+<path d="M14 128C16 112 26 104 38 99L40 128ZM114 128C112 112 102 104 90 99L88 128Z" fill="#1f1a20"/>
+<path d="M52 94l12 10 12-10" stroke="#e6dccd" stroke-width="2.2" fill="none" stroke-linejoin="round"/>
+<path d="M55 74h18v20q-9 7-18 0z" fill="#ebc6a8"/>
+<path d="M55 90q9 10 18 0" stroke="#d9a94a" stroke-width="1" fill="none"/>
+<circle cx="64" cy="96.5" r="1.8" fill="#e8bd5a"/>
+<ellipse cx="64" cy="56" rx="23" ry="26" fill="#f6d5ba"/>
+<path d="M40 64C38 40 50 29 66 29S90 40 88 64C86 52 84 46 82 44C72 44 62 40 56 33C54 42 46 50 40 64Z" fill="#1f1a20"/>
+<path d="M57 34q-4 10-14 22M64 32q12 4 20 12" stroke="#3c3340" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+<path d="M51 54q4-2 8 0M69 54q4-2 8 0" stroke="#2a2228" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+<path d="M52 61q3-2.6 6 0M70 61q3-2.6 6 0" stroke="#22181a" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+<path d="M51 60.5l-1.5-1.2M77 60.5l1.5-1.2" stroke="#22181a" stroke-width="1.2" stroke-linecap="round"/>
+<circle cx="49" cy="67" r="3.5" fill="#f08aa0" opacity=".3"/><circle cx="79" cy="67" r="3.5" fill="#f08aa0" opacity=".3"/>
+<path d="M64 62q-2 3.5 1 4.5" stroke="#d9a888" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+<path d="M58 70q6 5 12 0" stroke="#b0505e" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+</g>
+</svg>
