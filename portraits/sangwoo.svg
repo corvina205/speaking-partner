@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+<defs><clipPath id="sangwoo-c"><circle cx="64" cy="64" r="64"/></clipPath></defs>
+<circle cx="64" cy="64" r="64" fill="#f6e0d3"/>
+<g clip-path="url(#sangwoo-c)">
+
+<path d="M14 128C16 104 38 93 64 93S112 104 114 128Z" fill="#fafafa"/>
+<path d="M55 74h18v20q-9 7-18 0z" fill="#d9a882" opacity=".9"/>
+<circle cx="41" cy="61" r="5" fill="#d9a882"/><circle cx="87" cy="61" r="5" fill="#d9a882"/>
+<ellipse cx="64" cy="57" rx="23" ry="26" fill="#d9a882"/>
+<path d="M42 50C42 34 52 28 64 28S86 34 86 50C84 44 76 40 64 40S44 44 42 50Z" fill="#3e3a38"/>
+<path d="M51 52q4-2 8 0M69 52q4-2 8 0" stroke="#3a2a24" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+<ellipse cx="55" cy="60" rx="2.6" ry="3.1" fill="#2a1e1a"/><ellipse cx="73" cy="60" rx="2.6" ry="3.1" fill="#2a1e1a"/>
+<path d="M64 62q-2 3.5 1 4.5" stroke="#00000033" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+<path d="M57 69q7 7 14 0" stroke="#8a4a3a" stroke-width="2" fill="none" stroke-linecap="round"/>
+<path d="M48 76C52 84 76 84 80 76" stroke="#7a6a60" stroke-width="5" opacity=".35" fill="none"/><rect x="47" y="54" width="15" height="11" rx="3" fill="none" stroke="#222" stroke-width="2"/><rect x="66" y="54" width="15" height="11" rx="3" fill="none" stroke="#222" stroke-width="2"/><path d="M62 59h4" stroke="#222" stroke-width="2"/><path d="M40 106C46 98 54 96 64 96S82 98 88 106V128H40Z" fill="#2f4b6e"/>
+</g>
+</svg>

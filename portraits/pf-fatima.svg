@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+<defs><clipPath id="fatima-c"><circle cx="64" cy="64" r="64"/></clipPath></defs>
+<circle cx="64" cy="64" r="64" fill="#fdf1e2"/>
+<g clip-path="url(#fatima-c)">
+<path d="M34 66C30 38 46 24 64 24S98 38 94 66L98 110C88 116 40 116 30 110Z" fill="#6d597a"/>
+<path d="M14 128C16 104 38 93 64 93S112 104 114 128Z" fill="#e9d8c4"/>
+<path d="M55 74h18v20q-9 7-18 0z" fill="#c98d67" opacity=".9"/>
+<circle cx="41" cy="61" r="5" fill="#c98d67"/><circle cx="87" cy="61" r="5" fill="#c98d67"/>
+<ellipse cx="64" cy="57" rx="23" ry="26" fill="#c98d67"/>
+<path d="M40 62C38 38 51 29 64 29S90 38 88 62C86 46 78 38 64 38S42 46 40 62Z" fill="#6d597a"/>
+<path d="M51 52q4-2 8 0M69 52q4-2 8 0" stroke="#3a2a24" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+<ellipse cx="55" cy="60" rx="2.6" ry="3.1" fill="#2a1e1a"/><ellipse cx="73" cy="60" rx="2.6" ry="3.1" fill="#2a1e1a"/>
+<path d="M64 62q-2 3.5 1 4.5" stroke="#00000033" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+<path d="M57 69q7 7 14 0" stroke="#8a4a3a" stroke-width="2" fill="none" stroke-linecap="round"/>
+<path d="M46 63q3 2 6 0M76 63q3 2 6 0" stroke="#00000030" stroke-width="1.2" fill="none"/><circle cx="55" cy="60" r="7" fill="none" stroke="#5a4636" stroke-width="1.8"/><circle cx="73" cy="60" r="7" fill="none" stroke="#5a4636" stroke-width="1.8"/><path d="M62 60h4" stroke="#5a4636" stroke-width="1.8"/>
+</g>
+</svg>

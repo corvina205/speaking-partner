@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+<defs><clipPath id="hina-c"><circle cx="64" cy="64" r="64"/></clipPath></defs>
+<circle cx="64" cy="64" r="64" fill="#f5b3c6"/>
+<g clip-path="url(#hina-c)">
+<circle cx="104" cy="96" r="28" fill="#f8c6d4"/>
+<circle cx="42" cy="32" r="11" fill="#8a5a3c"/><circle cx="86" cy="32" r="11" fill="#8a5a3c"/>
+<path d="M36 28q6-6 10-1M92 28q-6-6-10-1" stroke="#a87250" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+<path d="M38 62C34 38 48 27 64 27S94 38 90 62C92 72 90 80 86 84H42C38 80 36 72 38 62Z" fill="#8a5a3c"/>
+<path d="M14 128C16 104 38 93 64 93S112 104 114 128Z" fill="#9fe0c9"/>
+<path d="M64 98C58 104 48 104 46 96L54 92ZM64 98C70 104 80 104 82 96L74 92Z" fill="#fff"/>
+<circle cx="64" cy="101" r="3" fill="#f07a98"/>
+<path d="M55 74h18v20q-9 7-18 0z" fill="#ebc4a8"/>
+<circle cx="41" cy="61" r="5" fill="#f0ccb2"/><circle cx="87" cy="61" r="5" fill="#f0ccb2"/>
+<ellipse cx="64" cy="56" rx="23" ry="26" fill="#f7d6bf"/>
+<path d="M41 58C40 38 52 30 64 30S89 38 87 58C85 51 81 46 77 44L73 51L69 44C62 48 54 48 48 46C45 50 42 54 41 58Z" fill="#8a5a3c"/>
+<path d="M80 36l1.8 3.7 4 .6-2.9 2.8.7 4-3.6-1.9-3.6 1.9.7-4-2.9-2.8 4-.6z" fill="#ffd54f" stroke="#e8a93a" stroke-width=".8" stroke-linejoin="round"/>
+<path d="M51 52q4-2 8 0M69 52q4-2 8 0" stroke="#6e4630" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+<ellipse cx="55" cy="60" rx="2.8" ry="3.4" fill="#3a2420"/><ellipse cx="73" cy="60" rx="2.8" ry="3.4" fill="#3a2420"/>
+<circle cx="56" cy="58.8" r="1" fill="#fff"/><circle cx="74" cy="58.8" r="1" fill="#fff"/>
+<circle cx="49" cy="67" r="4" fill="#f27a9a" opacity=".45"/><circle cx="79" cy="67" r="4" fill="#f27a9a" opacity=".45"/>
+<path d="M64 62q-2 3.5 1 4.5" stroke="#dba88a" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+<path d="M57 69q7 9 14 0z" fill="#fff" stroke="#9a3b55" stroke-width="1.6" stroke-linejoin="round"/>
+</g>
+</svg>

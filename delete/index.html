@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>말하기 연습 · 계정 삭제</title>
+<link rel="icon" href="../icon.svg">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f7f4ee,#1e2129);--card:light-dark(#fff,#272b35);--ink:light-dark(#2f3437,#e6e4ea);--mute:light-dark(#6b6f73,#9ea3af);--line:light-dark(#d9d4c8,#3a3f4c);--acc:light-dark(#7a9e87,#a99bd6);--red:light-dark(#b8473e,#e2837a)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI","Apple SD Gothic Neo","Malgun Gothic",sans-serif}
+main{max-width:600px;margin:0 auto;padding:24px 16px 48px}
+h1{font-size:1.35rem;margin:0 0 16px}
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:14px}
+.card h2{font-size:1rem;margin:0 0 8px}
+ul{margin:6px 0;padding-left:20px}
+.mute{color:var(--mute);font-size:.9rem}
+button{font:inherit;font-weight:600;padding:10px 18px;border-radius:10px;border:2px solid var(--acc);background:none;color:var(--acc);cursor:pointer}
+button:hover:not(:disabled){background:var(--acc);color:var(--bg)}
+button.danger{border-color:var(--red);color:var(--red)}
+button.danger:hover:not(:disabled){background:var(--red);color:var(--bg)}
+button:disabled{opacity:.45;cursor:default}
+input{font:inherit;padding:9px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);width:8em}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:12px}
+#msg{min-height:1.6em;margin-top:10px}
+.err{color:var(--red)}
+a{color:inherit}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+<h1>말하기 연습 · 계정 삭제</h1>
+
+<div class="card">
+  <h2>지워지는 것</h2>
+  <p style="margin:0">구글 계정으로 로그인해 쓴 경우, 운영자 서버에 저장된 아래 정보를 모두 지웁니다.</p>
+  <ul>
+    <li>계정에 저장한 Gemini API 키</li>
+    <li>내 이름과 프로필</li>
+    <li>계정에 동기화한 대화·피드백 기록</li>
+    <li>하루 사용 횟수와 이 계정으로 보낸 사용 로그·AI 응답 신고</li>
+    <li>로그인 계정</li>
+  </ul>
+  <p class="mute" style="margin:8px 0 0">지운 뒤에는 되돌릴 수 없어요. 폰이나 브라우저에 남은 기록은 앱 안에서 지우거나 앱을 삭제하면 사라져요. 로그인하지 않고 쓴 경우에는 서버에 계정 정보가 없어요.</p>
+</div>
+
+<div class="card" id="step1">
+  <h2>1. 지울 계정으로 로그인</h2>
+  <p class="mute" style="margin:0">로그인만으로는 아무것도 지워지지 않아요. 본인 확인을 위해 매번 새로 로그인해요.</p>
+  <div class="row"><button type="button" id="login">구글 계정으로 로그인</button></div>
+</div>
+
+<div class="card" id="step2" hidden>
+  <h2>2. 확인하고 지우기</h2>
+  <p style="margin:0"><b id="who"></b> 계정을 지웁니다.</p>
+  <p class="mute" id="sum" style="margin:4px 0 0"></p>
+  <p style="margin:12px 0 0">계속하려면 아래 칸에 <b>삭제</b>라고 입력해 주세요.</p>
+  <div class="row">
+    <input id="sure" autocomplete="off" aria-label="삭제 확인">
+    <button type="button" class="danger" id="del" disabled>계정 삭제</button>
+    <button type="button" id="other">다른 계정으로 로그인</button>
+  </div>
+</div>
+
+<div class="card" id="done" hidden>
+  <h2>계정을 지웠어요</h2>
+  <p style="margin:0">서버에 저장된 정보를 모두 지우고 로그아웃했어요. 앱을 다시 쓰면 새 계정으로 시작해요.</p>
+</div>
+
+<p id="msg" role="status"></p>
+
+<p class="mute">로그인이 안 되거나 다른 문제가 있으면 <a id="mail" href="mailto:corvina205@gmail.com?subject=%EB%A7%90%ED%95%98%EA%B8%B0%20%EC%97%B0%EC%8A%B5%20%EA%B3%84%EC%A0%95%20%EC%82%AD%EC%A0%9C%20%EC%9A%94%EC%B2%AD">corvina205@gmail.com</a>으로 로그인했던 구글 계정 이메일을 적어 보내 주세요. 확인한 뒤 7일 안에 지우고 답장드려요.</p>
+<p class="mute"><a href="../privacy/">개인정보처리방침</a></p>
+</main>
+
+<script type="module">
+// 웹 계정 삭제 (플레이 스토어 요구: 앱 없이 삭제할 수 있는 주소). 앱의 계정 삭제와 같은 서버 기능(account delete)을 부른다.
+// 서버는 방금 로그인했는지(auth_time 5분) 확인하므로 매번 새로 로그인한다.
+const CFG = {apiKey: 'AIzaSyAWG8BfA62TkCaq8G5fo0_8TviYQ-1BVJA', authDomain: 'gen-lang-client-0255560313.firebaseapp.com', projectId: 'gen-lang-client-0255560313', appId: '1:487294163122:web:86f0ca098a3a736d5851ab'};
+const FN = 'https://asia-northeast3-gen-lang-client-0255560313.cloudfunctions.net/account';
+const $ = id => document.getElementById(id);
+const say = (t, err) => { $('msg').textContent = t || ''; $('msg').className = err ? 'err' : ''; };
+let fb, auth;
+async function load(){
+  if (auth) return;
+  fb = await import('../vendor/firebase/firebase-13.5.0.mjs');
+  auth = fb.getAuth(fb.initializeApp(CFG));
+}
+async function call(data){
+  const t = await auth.currentUser.getIdToken();
+  const r = await fetch(FN, {method: 'POST', headers: {'Content-Type': 'application/json', Authorization: 'Bearer ' + t}, body: JSON.stringify({data})});
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok || j.error) throw new Error((j.error && j.error.message) || String(r.status));
+  return j.result;
+}
+function why(e){
+  const m = String(e.message || e);
+  if (/not on the test list/.test(m)) return '이 계정은 서버에 저장된 정보가 없어요 (시험 기간에 허용되지 않은 계정).';
+  if (/recent|re-?login|auth_time/i.test(m)) return '로그인한 지 오래돼서 지우지 못했어요. 다른 계정으로 로그인을 눌러 다시 로그인해 주세요.';
+  if (/popup-blocked/.test(m)) return '로그인 창이 막혔어요. 팝업을 허용하고 다시 눌러 주세요.';
+  if (/popup-closed|cancelled/.test(m)) return '로그인을 취소했어요.';
+  return '처리하지 못했어요. 잠시 뒤 다시 해 주세요. (' + m.slice(0, 80) + ')';
+}
+async function login(){
+  say('');
+  try {
+    await load();
+    await fb.signInWithPopup(auth, new fb.GoogleAuthProvider().setCustomParameters({prompt: 'select_account'}));
+    $('who').textContent = auth.currentUser.email || '이';
+    $('sum').textContent = '저장된 정보를 확인하는 중…';
+    $('step1').hidden = true; $('step2').hidden = false; $('sure').value = ''; $('del').disabled = true;
+    try {
+      const s = await call({op: 'summary'});
+      $('sum').textContent = `계정에 저장된 대화 기록 ${s.convs}개 · 프로필 ${s.profile ? '있음' : '없음'} · 인물의 기억 ${s.mem || 0}명 · API 키 ${s.keys ? '있음' : '없음'}`;
+    } catch (e) { $('sum').textContent = ''; say(why(e), true); }
+  } catch (e) { say(why({message: e.code || e.message}), true); }
+}
+$('login').onclick = login;
+$('other').onclick = async () => { try { await fb.signOut(auth); } catch {} $('step2').hidden = true; $('step1').hidden = false; login(); };
+$('sure').oninput = () => { $('del').disabled = $('sure').value.trim() !== '삭제'; };
+$('del').onclick = async () => {
+  $('del').disabled = true; say('지우는 중…');
+  try {
+    await call({op: 'delete', confirm: 'DELETE'});
+    try { await fb.signOut(auth); } catch {}
+    // 같은 브라우저에서 웹앱을 쓰던 경우: 지운 계정 표시를 없애고, 다음에 열면 새 계정 안내가 나오게
+    try { localStorage.removeItem('gemini-live-practice:acct'); localStorage.setItem('gemini-live-practice:acctDeleted', '1'); } catch {}
+    $('step2').hidden = true; $('done').hidden = false; say('');
+  } catch (e) { say(why(e), true); $('del').disabled = $('sure').value.trim() !== '삭제'; }
+};
+</script>
+</body>
+</html>

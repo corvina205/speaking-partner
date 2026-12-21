@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+<defs><clipPath id="sil-c"><circle cx="64" cy="64" r="64"/></clipPath></defs>
+<circle cx="64" cy="64" r="64" fill="#dfe4ea"/>
+<g clip-path="url(#sil-c)" fill="#a9b3bf"><circle cx="64" cy="54" r="24"/><path d="M16 128C18 100 40 88 64 88S110 100 112 128Z"/></g>
+</svg>
